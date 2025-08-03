@@ -15,10 +15,11 @@ if vim.g.neovide then
   vim.api.nvim_set_keymap("t", "<D-v>", "<C-R>+", { noremap = true, silent = true })
   vim.api.nvim_set_keymap("v", "<D-v>", "<C-R>+", { noremap = true, silent = true })
 
-  -- Disable <C-v> in neovide to allow blockwise visual mode
-  for _, mode in ipairs({ "n", "v", "i", "c", "t" }) do
-    pcall(vim.keymap.del, mode, "<C-v>")
-  end
+  vim.g.neovide_padding_top = 0
+  vim.g.neovide_padding_bottom = 0
+  vim.g.neovide_padding_right = 0
+  vim.g.neovide_padding_left = 0
+
   -- vim.opt.linespace = 1
 
   vim.g.neovide_window_blurred = false
@@ -48,14 +49,20 @@ end
 
 vim.lsp.enable("postgres_lsp")
 -- Fix Oxocarbon
-vim.api.nvim_set_hl(0, "SnacksPickerInput", { bg = "#161616" })
-vim.api.nvim_set_hl(0, "SnacksPickerTree", { bg = "#161616", fg = "#3c3c3c" })
-vim.api.nvim_set_hl(0, "SnacksPickerList", { bg = "#161616" })
-vim.api.nvim_set_hl(0, "SnacksPickerBorder", { fg = "#525252" })
+-- vim.api.nvim_set_hl(0, "SnacksPickerInput", { bg = "#161616" })
+-- vim.api.nvim_set_hl(0, "SnacksPickerTree", { bg = "#161616", fg = "#3c3c3c" })
+-- vim.api.nvim_set_hl(0, "SnacksPickerList", { bg = "#161616" })
+-- vim.api.nvim_set_hl(0, "SnacksPickerBorder", { fg = "#525252" })
 -- End oxocarbon
-vim.opt.relativenumber = false
+vim.opt.relativenumber = true
 vim.opt.writebackup = false
+vim.opt.colorcolumn = "80"
+vim.g.virtcolumn_char = "┊"
 vim.api.nvim_set_hl(0, "CopilotChatSeparator", { fg = "#3c3c3c" })
+-- vim.api.nvim_set_hl(0, "SnacksPickerInputTitle", { bg = "#1d2021" })
+-- vim.api.nvim_set_hl(0, "BufferLineFill", { bg = "#1d2021" })
+
+vim.opt.showtabline = 2
 
 vim.filetype.add({
   extension = {

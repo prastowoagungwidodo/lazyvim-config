@@ -3,19 +3,20 @@ local bufferline = require("bufferline")
 return {
   {
     "akinsho/bufferline.nvim",
-    enabled = true,
+    enabled = false,
     opts = {
       options = {
-        style_preset = bufferline.style_preset.minimal,
-        indicator = {
-          style = "none",
-          icon = "|",
-        },
-        color_icons = true,
-        -- show_tab_indicators = true,
+        style_preset = bufferline.style_preset.default,
+        -- indicator = {
+        --   style = "none",
+        --   icon = "|",
+        -- },
+        -- color_icons = true,
+        show_tab_indicators = true,
         themable = true,
         always_show_bufferline = true,
-        separator_style = "slant",
+        -- enforce_regular_tabs = true,
+        -- separator_style = "slope",
         -- Disable offset separator
         offsets = {},
         --   offsets = {
@@ -25,6 +26,7 @@ return {
         --       separator = true,
         --     },
         --   },
+        highlights = require("catppuccin.groups.integrations.bufferline").get(),
       },
     },
   },

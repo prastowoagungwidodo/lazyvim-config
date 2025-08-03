@@ -60,7 +60,7 @@ function M:start_spinner()
     self.timer = nil
   end
 
-  local uv = vim.loop
+  local uv = vim.loop or vim.uv
   self.timer = uv.new_timer()
   self.timer:start(
     0,

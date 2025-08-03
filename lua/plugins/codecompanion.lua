@@ -21,6 +21,18 @@ return {
         },
       },
     },
+    -- adapters = {
+    --   copilot = function()
+    --     return require("codecompanion.adapters").extend("copilot", {
+    --       schema = {
+    --         model = {
+    --           --default = "claude-sonnet-4",
+    --           default = "gpt-4.1",
+    --         },
+    --       },
+    --     })
+    --   end,
+    -- },
     strategies = {
       chat = {
         adapter = "copilot",

@@ -2,10 +2,10 @@ return {
   {
     "nyoom-engineering/oxocarbon.nvim",
   },
-  {
-    "LazyVim/LazyVim",
-    opts = {
-      colorscheme = "oxocarbon",
-    },
-  },
+  -- {
+  --   "LazyVim/LazyVim",
+  --   opts = {
+  --     colorscheme = "oxocarbon",
+  --   },
+  -- },
 }
