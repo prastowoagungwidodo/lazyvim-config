@@ -1,7 +1,11 @@
 -- Options are automatically loaded before lazy.nvim startup
 -- Default options that are always set: https://github.com/LazyVim/LazyVim/blob/main/lua/lazyvim/config/options.lua
 -- Add any additional options here
+
+-- Fix Node Path for Copilot
 vim.env.PATH = "/Users/ag/.nvm/versions/node/v22.15.0/bin:" .. vim.env.PATH
+
+-- Configuration specific to Neovide
 if vim.g.neovide then
   vim.keymap.set("n", "<D-s>", ":w<CR>") -- Save
   vim.keymap.set("v", "<D-c>", '"+y') -- Copy
@@ -47,7 +51,9 @@ if vim.g.neovide then
   -- vim.g.neovide_opacity = 0.9
 end
 
+-- Enable postgres LSP
 vim.lsp.enable("postgres_lsp")
+
 -- Fix Oxocarbon
 -- vim.api.nvim_set_hl(0, "SnacksPickerInput", { bg = "#161616" })
 -- vim.api.nvim_set_hl(0, "SnacksPickerTree", { bg = "#161616", fg = "#3c3c3c" })
@@ -62,17 +68,8 @@ vim.api.nvim_set_hl(0, "CopilotChatSeparator", { fg = "#3c3c3c" })
 -- vim.api.nvim_set_hl(0, "SnacksPickerInputTitle", { bg = "#1d2021" })
 -- vim.api.nvim_set_hl(0, "BufferLineFill", { bg = "#1d2021" })
 
+-- Always show bufferline
 vim.opt.showtabline = 2
 
-vim.filetype.add({
-  extension = {
-    ejs = "ejs",
-  },
-})
-
-vim.api.nvim_create_autocmd("FileType", {
-  pattern = "ejs",
-  callback = function()
-    vim.bo.filetype = "html"
-  end,
-})
+-- Disable snacks animation due to nvim luxmotion conflict
+vim.g.snacks_animate = false
